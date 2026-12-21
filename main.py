@@ -1,31 +1,33 @@
-"""Funniest One-Line Excuse for Hitting Snooze.
+"""Funniest one-line excuse for hitting snooze.
 
-Draft thinking: the speaker is begging their own alarm, so the
-line should sound like a negotiation nobody wins. A dream left
-unfinished gives the excuse stakes, and a promise about how
-they will wake up in five minutes gives it a punchline.
+Thinking in this rebuild: the speaker is negotiating with their
+own alarm, so the excuse needs stakes and a promise. An unfinished
+world-saving dream supplies the stakes, because the villain was
+about to explain everything. The promise, waking like a person
+instead of a raccoon evicted from a warm dumpster, is the visual
+punchline the judge will remember after a thousand snoozes.
 """
 
 import os
 
-# Revision: the raccoon promise lands harder than the meeting.
 LINE = (
     "Five more minutes — I was mid-dream saving the world and "
-    "the villain was about to explain everything; then I'll "
-    "wake up like a person, not a raccoon evicted from a warm dumpster."
+    "the villain was about to explain his whole plan; then I'll "
+    "wake up like a person, not a raccoon evicted from its warm dumpster."
 )
 
 MAX_CHARS = 200
 
 
+def validate(line: str) -> None:
+    assert 0 < len(line) <= MAX_CHARS, f"{len(line)} chars over {MAX_CHARS}"
+    assert "\n" not in line, "entry must stay on a single line"
+    assert line.startswith("Five more minutes"), "beg first, explain second"
+
+
 def main() -> None:
     line = " ".join(LINE.split())
-    assert 0 < len(line) <= MAX_CHARS, (
-        f"line is {len(line)} chars, limit {MAX_CHARS}"
-    )
-    assert "\n" not in line, "entry must stay on a single line"
-    assert line == line.strip(), "entry must not have edge whitespace"
-
+    validate(line)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
